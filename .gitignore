@@ -1,0 +1,14 @@
+**/node_modules
+.idea/
+.DS_store
+backend/.env
+*.hcl
+.terraform
+**/target/**
+*.iml
+frontend/coverage/**
+frontend/build
+end-to-end-tests/artifacts/**
+.vscode
+token.json
+credentials.json

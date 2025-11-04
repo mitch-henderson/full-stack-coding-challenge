@@ -1,0 +1,31 @@
+version: '3'
+services:
+  frontend:
+    image: challenge/frontend
+    ports:
+      - 3000:80
+    links:
+      - backend
+    volumes:
+      - ./frontend/nginx-configuration/nginx-configuration-for-use-with-docker-compose.conf:/etc/nginx/nginx.conf:ro
+
+  backend:
+    container_name: backend-container
+    restart: always
+    image: challenge/backend
+    environment:
+      - JWT_SECRET
+      - STRIPE_WEBHOOKS_ENDPOINT_SECRET
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-database:5432/SecurityChallengeDatabase
+      - SPRING_PROFILES_ACTIVE
+    ports:
+      - 8080:8080 # Allows health check call to access container when running the environment in the pipeline
+
+  postgres-database:
+    image: postgres:13.4 # Same as the version running in RDS in AWS
+    environment:
+      - POSTGRES_DB=SecurityChallengeDatabase
+      - POSTGRES_USER=local_application_user
+      - POSTGRES_PASSWORD=local_application_password123
+    ports:
+      - 5434:5432
